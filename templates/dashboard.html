@@ -1,0 +1,58 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<h2>Add Subject</h2>
+
+{% if msg == "added" %}
+    <p style="color: green; text-align:center;">✅ Subject added successfully!</p>
+{% endif %}
+{% if msg == "deleted" %}
+    <p style="color: red; text-align:center;">🗑 Subject deleted successfully!</p>
+{% endif %}
+
+<form action="/add" method="POST">
+    Subject_Name: <input type="text" name="name" placeholder="Enter subject name (e.g. DSA)" required>
+    <label>Difficulty_level</label><br>
+   <select name="difficulty">
+    <option value="" disabled selected>Select difficulty level</option>
+    <option value="1">1 - Very Easy 😊</option>
+    <option value="2">2 - Easy 🙂</option>
+    <option value="3">3 - Medium 😐</option>
+    <option value="4">4 - Hard 😓</option>
+    <option value="5">5 - Very Hard 😵</option>
+</select><br><br>
+    Level:
+    <label>Your Level</label><br>
+<select name="level">
+    <option value="" disabled selected>Select your level</option>
+    <option value="weak">Weak 😓</option>
+    <option value="medium">Medium 🙂</option>
+    <option value="strong">Strong 💪</option>
+</select>
+
+<small>
+Weak = Need more practice <br>
+Medium = Average understanding <br>
+Strong = Confident / easy subject
+</small><br><br>
+
+    <button type="submit">Add</button>
+</form>
+
+<h3>Subjects</h3>
+<ul>
+{% for s in subjects %}
+    <li>
+        {{ s[1] }} ({{ s[3] }})
+        <a href="/delete/{{ s[0] }}">Delete</a>
+    </li>
+{% endfor %}
+</ul>
+
+<form action="/generate" method="POST">
+   <label>Total Study Hours per Day</label><br>
+    <input type="number" name="hours" min="0" placeholder="Enter hours " required>
+    <button type="submit">Generate Timetable</button>
+</form>
+<br>
+<a href="/view">
+    <button>📊 View Saved Timetable</button>
+</a>
