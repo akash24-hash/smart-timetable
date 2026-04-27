@@ -1,1 +1,1 @@
-# timetable_project
+# SMART TIMETABLE 
